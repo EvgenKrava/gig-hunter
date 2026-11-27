@@ -8,5 +8,5 @@ const tones: Record<BadgeTone, string> = {
   brand: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200',
 }
 export const Badge = ({ tone, children, className = '' }: { tone: BadgeTone; children: ReactNode; className?: string }) => (
-  <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-sm font-medium ${tones[tone]} ${className}`}>{children}</span>
+  <span className={`inline-flex max-w-full items-center rounded-md [overflow-wrap:anywhere] px-2 py-0.5 text-sm font-medium ${tones[tone]} ${className}`}>{children}</span>
 )

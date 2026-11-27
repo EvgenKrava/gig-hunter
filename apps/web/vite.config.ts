@@ -23,6 +23,7 @@ export default defineConfig({
         theme_color: '#4f46e5',
         background_color: '#ffffff',
         display: 'standalone',
+        scope: '/',
         start_url: '/jobs',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },

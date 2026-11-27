@@ -111,7 +111,7 @@ export function ProfileForm({ initial, onSubmit, saving }: { initial: Profile | 
           <ul className="list-disc pl-4">{formErrors.map((e) => <li key={e}>{e}</li>)}</ul>
         </div>
       )}
-      <div className="sticky bottom-16 z-30 -mx-4 border-t border-slate-200 bg-white px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] md:static md:m-0 md:border-0 md:bg-transparent md:p-0 dark:border-slate-800 dark:bg-slate-950">
+      <div className="sticky bottom-(--bottom-nav) z-30 -mx-4 border-t border-slate-200 bg-white px-4 py-3 md:static md:m-0 md:border-0 md:bg-transparent md:p-0 dark:border-slate-800 dark:bg-slate-950">
         <Button type="submit" className="w-full md:w-auto" loading={saving}>{t('profile.save')}</Button>
       </div>
     </form>
