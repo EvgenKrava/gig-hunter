@@ -6,6 +6,7 @@ import { buildCoreDeps, env } from '../shared/deps'
 import { createApp } from './app'
 import { ACCESS_GROUP } from './auth'
 import type { ApiDeps } from './deps'
+import { isServiceCall, runServiceCall } from './service-call'
 
 const core = buildCoreDeps('api')
 const region = process.env.AWS_REGION ?? 'us-east-1'
@@ -41,4 +42,11 @@ const deps: ApiDeps = {
   },
 }
 
-export const handler = handle(createApp(deps))
+const app = createApp(deps)
+const http = handle(app)
+
+/** API Gateway requests, plus IAM-only service calls from other Only Tools apps (the Assistant). */
+export const handler = (event: unknown, context: unknown) =>
+  isServiceCall(event)
+    ? runServiceCall(app, event)
+    : http(event as Parameters<typeof http>[0], context as Parameters<typeof http>[1])
